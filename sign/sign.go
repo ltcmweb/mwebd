@@ -85,10 +85,10 @@ func PsbtGetRecipients(req *Psbt, cp *chaincfg.Params) (
 	for _, pOutput := range p.Outputs {
 		var addr string
 		switch {
-		case pOutput.StealthAddress != nil:
-			addr = ltcutil.NewAddressMweb(pOutput.StealthAddress, cp).String()
 		case pOutput.OutputCommit != nil:
 			addr = cp.Bech32HRPMweb + "1"
+		case pOutput.StealthAddress != nil:
+			addr = ltcutil.NewAddressMweb(pOutput.StealthAddress, cp).String()
 		default:
 			if addr, err = pkScriptToAddr(pOutput.PKScript); err != nil {
 				return
